@@ -640,23 +640,23 @@ CÓMO USAR ESTE BLOQUE (Clase 07)
 
 | #   | Ciclo                                   | Mi predicción | Comprobado |
 | --- | --------------------------------------- | ------------- | ---------- |
-| 1   | `for (let i = 0; i < 5; i++)`           |               |            |
-| 2   | `for (let i = 1; i <= 5; i++)`          |               |            |
-| 3   | `for (let i = 0; i <= 5; i++)`          |               |            |
-| 4   | `let n = 10; while (n > 0) { n -= 3; }` |               |            |
-| 5   | `let n = 0; do { n++; } while (n < 0);` |               |            |
-| 6   | `for (let i = 10; i > 0; i -= 2)`       |               |            |
+| 1   | `for (let i = 0; i < 5; i++)`           |     5          |    5        |
+| 2   | `for (let i = 1; i <= 5; i++)`          |     5          |    5       |
+| 3   | `for (let i = 0; i <= 5; i++)`          |     6         |     6       |
+| 4   | `let n = 10; while (n > 0) { n -= 3; }` |      4         |    4        |
+| 5   | `let n = 0; do { n++; } while (n < 0);` |      1         |    1        |
+| 6   | `for (let i = 10; i > 0; i -= 2)`       |       5        |    5        |
 
 **Autoevaluación**
 
 | Indicador                                           | Sí  | Aún no |
 | --------------------------------------------------- | --- | ------ |
-| Elijo entre for, while y do while.                  |     |        |
-| Uso break y continue dentro de un ciclo.            |     |        |
-| Creo un vector y uso length, push, pop y join.      |     |        |
-| Recorro un vector con for y con for...of.           |     |        |
-| Leo una matriz con [fila][columna].                 |     |        |
-| Leo los datos de un vector de objetos con el punto. |     |        |
+| Elijo entre for, while y do while.                  |   X  |        |
+| Uso break y continue dentro de un ciclo.            |  X   |        |
+| Creo un vector y uso length, push, pop y join.      |     |  x con dificultad      |
+| Recorro un vector con for y con for...of.           |     |   x con dificultad     |
+| Leo una matriz con [fila][columna].                 |  x   |        |
+| Leo los datos de un vector de objetos con el punto. |    |   x con dificultad     |
 
 </details>
 
