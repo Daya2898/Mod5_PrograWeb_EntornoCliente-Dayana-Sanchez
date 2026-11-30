@@ -660,6 +660,49 @@ CÓMO USAR ESTE BLOQUE (Clase 07)
 
 </details>
 
+<!--
+CÓMO USAR ESTE BLOQUE (Clase 08)
+1. Abra el README.md de la carpeta principal del repositorio
+   (Mod5_PrograWeb_EntornoCliente-Nombre/README.md). Es el único README.
+2. Busque la sección «📝 Respuestas de las prácticas».
+3. Busque el aviso «📌 AQUÍ SE PEGAN LOS BLOQUES NUEVOS».
+   Si no lo tiene, ubíquese debajo del último </details> de esa sección,
+   antes de la línea --- que la cierra.
+4. Pegue ARRIBA de ese aviso todo lo que sigue a este comentario:
+   desde <details> hasta </details>. El aviso queda debajo, listo para la próxima clase.
+5. Deje una línea en blanco antes y después del bloque.
+6. Revise con Ctrl+Shift+V que las tablas se vean bien y guarde.
+-->
+
+<details>
+<summary>▼<b>Clase 08 · 24/11/2026 · Funciones</b></summary>
+
+**¿Qué muestra?** (prediga y luego compruebe en la consola)
+
+| # | Código | Mi predicción | Comprobado |
+|---|---|---|---|
+| 1 | `let a = 1; function f() { let a = 2; return a; } f()` | 2 | 2 |
+| 2 | `(después de lo anterior) a` | 1 | 1 |
+| 3 | `function g() { let b = 5; } g(); b` | 5 | ReferenceError |
+| 4 | `const doble = (n) => n * 2; doble(4)` | 8 | 8 |
+| 5 | `[1, 2, 3].map((n) => n * 10).join(", ")` | 10, 20, 30 | 10, 20, 30  |
+| 6 | `[5, 8, 2].filter((n) => n > 4).length` | 2 | 2 |
+| 7 | `const s = (x, y) => x + y; s(2)` | NaN | NaN |
+
+**Autoevaluación**
+
+| Indicador | Sí | Aún no |
+|---|---|---|
+| Declaro una función y la llamo con argumentos. |  |X con errores |
+| Uso return y entiendo qué pasa si falta. |X | |
+| Escribo una función flecha. |X | |
+| Valido los parámetros antes de calcular. | | X con errores|
+| Distingo una variable global de una local. |X | |
+| Uso forEach, map y filter con un callback. |X | |
+| Reconozco un closure y predigo su salida. | |X con errores |
+
+</details>
+
 > 📌 **AQUÍ SE PEGAN LOS BLOQUES NUEVOS.** Pegue el bloque de cada clase (desde `<details>` hasta `</details>`) justo **arriba** de este aviso. El aviso queda siempre al final de la sección.
 
 ---
