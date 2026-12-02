@@ -25,6 +25,18 @@ class VisitaReservas {
   error(texto) {
     const aviso = document.getElementById("aviso-reservas");
     aviso.textContent = texto;
+    //pintar de rojo el mensaje de error
+    aviso.classList.add("aviso-error"); //S13 ESTILO POR CLASE
+    //y tambien en rojo en la consola, para quien programa
     console.error(texto);
   }
+  //NUEVO(S23) LO LLAMA EL contador EN RESERVAR( SI EL MODELO ACEPTA LA RESERVA)
+  //METODO NUEVO  lo llama el controlador para borrar el aviso si la reserva es valida
+  limpiarAviso() {
+  const aviso = document.getElementById("aviso-reservas");
+  aviso.textContent ="";
+  //quita el rojo y deja aspecto normal
+  aviso.classList.remove("aviso-error");
+
+}
 }
