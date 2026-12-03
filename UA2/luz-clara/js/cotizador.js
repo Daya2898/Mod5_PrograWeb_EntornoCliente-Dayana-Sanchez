@@ -44,8 +44,8 @@ const botonEnviar = document.querySelector("#solicitud button[type=submit]");
 
 function actualizarEnvio() {
   //apaga o enciende dependiendo el disable
-  botonEnviar.disable = !casillaAcepto.checked;
-  console.log(`Enviar habilidado: ${!botonEnviar.disable}`);
+  botonEnviar.disabled = !casillaAcepto.checked;
+  console.log(`Enviar habilidado: ${!botonEnviar.disabled}`);
 }
 
 //revisa cada cambio y lo actualiza
