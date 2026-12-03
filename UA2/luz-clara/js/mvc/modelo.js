@@ -14,13 +14,13 @@ class Reservas {
   constructor() {
     this.lista = []; //Todas las reservas.Propiedad vector empieza vacia y guarda objetos de Reserva
   }
-  agregar(reserva) {
+  agregar(reseva) {
     //Metodo con parámetro.En una clase, se escriben sin la palabra funtion
-    if (reserva.precio <= 0) {
+    if (reseva.precio <= 0) {
       // REGLA DEL NEGOCIO. reserva.precio es Propiedaad de otro objeto. Reserva es el objeto Reserva que llegó como argumento
       return false; //no se guarda
     }
-    this.lista.push(reserva); //push sobre la propiedad.Guarda la reserva en la lista de este objeto
+    this.lista.push(reseva); //push sobre la propiedad.Guarda la reserva en la lista de este objeto
     return true;
   }
   ingresos() {

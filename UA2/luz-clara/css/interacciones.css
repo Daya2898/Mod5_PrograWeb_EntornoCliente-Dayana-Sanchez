@@ -3,9 +3,9 @@ se enlaza DESPUES de estilos.css en index.html, contacto.html y galeria.html*/
 /*Aviso de error
 Texto blanco sobre un fondo rojo*/
 /*Creando el selector y sus propiedades*/
-.aviso-error{
+.aviso-error {
   color: var(--color-blanco);
-  background-color: #B23A2E;
+  background-color: #b23a2e;
   /*APLICA algo de relleno*/
   padding: 0.8rem 1.5rem;
   border-radius: var(--radio);
@@ -13,10 +13,12 @@ Texto blanco sobre un fondo rojo*/
 }
 
 /*Targeta resaltadas con un clic(clases.js) y su transicion*/
-.tarjeta{
+.tarjeta {
   /*contorno invisible con finalidad de que al resaltar no se mueva nada*/
   outline: 3px solid transparent;
-  transition:outline-color 0.3s, background-color 0.3s;
+  transition:
+    outline-color 0.3s,
+    background-color 0.3s;
 }
 
 .tarjeta.resaltada {
@@ -25,13 +27,16 @@ Texto blanco sobre un fondo rojo*/
 }
 
 /*Obras favoritas de galeria(favoritas.js)*/
-#mosaico .pieza{
+#mosaico .pieza {
   position: relative;
-  transition: opacity 0.3s, filter 0,3s;
+  transition:
+    opacity 0.3s,
+    filter 0,
+    3s;
   cursor: pointer;
 }
 
-#mosaico .pieza.favorita{
+#mosaico .pieza.favorita {
   outline: 4px solid var(--color-acento);
   /*contorno hacia adentro*/
   outline-offset: -4px;
@@ -45,11 +50,11 @@ Texto blanco sobre un fondo rojo*/
   top: 1.2rem;
   right: 1.6rem;
   color: #ffd257;
-  text-shadow: 0 0 0.4REM RGBA(0, 0, 0, 0.7);
+  text-shadow: 0 0 0.4rem RGBA(0, 0, 0, 0.7);
 }
 
 /*CLASE SOLO FAVORITAS PARA QUE LAS DEMAS SE APAGUEN*/
-#mosaico.solo-favoritas .pieza:not(.favorita){
+#mosaico.solo-favoritas .pieza:not(.favorita) {
   opacity: 0.15;
   filter: grayscale(1);
 }
@@ -63,11 +68,30 @@ Texto blanco sobre un fondo rojo*/
   background-color: transparent;
   border-radius: var(--radio);
   cursor: pointer;
-  transition: background-color 0-3s, color 0.3s;
+  transition:
+    background-color 0-3s,
+    color 0.3s;
 }
 
 /*boton activo o encendido*/
-.boton-favoritas-activo{
+.boton-favoritas-activo {
   color: var(--color-blanco);
   background-color: var(--color-marca);
+}
+
+/*Agregado de S14*/
+/*:disable: desabilitar un boton*/
+.boton:disable {
+  opacity: 0.45; /*da aspecto apagado*/
+  cursor: not-allowed; /*cursor prohibido*/
+}
+
+/*el estimado en vivo del cotizador. Para destacar el precio*/
+.estimado {
+  margin-top: var(--esp-sm);
+  padding: 0.8rem 1.2rem;
+  font-weight: bold;
+  color: var(--color-marca);
+  background-color: var(--color-fondo-alt);
+  border-left: 4px solid var(--color-acento);
 }
