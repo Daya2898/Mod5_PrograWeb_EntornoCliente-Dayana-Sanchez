@@ -1,0 +1,21 @@
+[
+  { 
+     "cliente": "Ana Rodriguez",
+     "Servicio": "Familiar",
+     "precio": 45000, 
+     "pagada": true 
+     } ,
+
+  { 
+    "cliente": "Luis Ruiz", 
+    "Servicio": "Perfil profesinal", 
+    "precio": 68000, 
+    "pagada": false },
+
+  { 
+    "cliente": "Carla Jimenez", 
+    "Servicio": "Evento", 
+    "precio": 120000, 
+    "pagada": false 
+  } 
+]
