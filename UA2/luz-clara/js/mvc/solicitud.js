@@ -42,16 +42,18 @@ formulario.addEventListener("submit", (evento) => {
   // reservas: el CONTROLADOR creado en reservas.js (S9)
   // CONTROLADOR · reservar: crea la Reserva y se la pasa al MODELO
   reservas.reservar(cliente1, servicio, preciosTipo[tipo]);
-  // CONTROLADOR · actualizar: toma los datos del MODELO y los
-  // entrega a la VISTA (mostrar y mostrarIngresos)
   reservas.actualizar();
+  reservas.guardar();
   // Deja el formulario vacío y borra la ayuda del precio
   formulario.reset();
   ayudaTipo.textContent = "";
 });
 
 //PARTE C: (S15) Al cargar la pagina recuepre las reservas guardadas
+//guardar lo de controlador en localStorage
+  formulario.reset();
+  ayudaTipo.textContent = "";
 if (reservas.cargar()) {
-  reservas.actualizar();
+  reservas.actualizar(); // la VISTA muestrar las guardadas
   console.log("Reservas recuperadas de localStorage"); 
 }
