@@ -1,19 +1,13 @@
 //callbacks.js
 console.log("-Con callbacks-");
-forEach ( i = 0; i < cursos.length; i++) {
-  //1.listar
-  console.log(`${i + 1}. ${cursos[i].nombre}`);
-}
-const conMatricula2 = []; //2.transformar
-for (const c of cursos) {
-  conMatricula2.push(c.precio + 10000);
-}
-console.log(`Con matricula: ${conMatricula2.join(",")}`);
-const Iniciales2 = []; //3.filtrar
-for (const c of cursos) {
-  if (c.nivel === "Inicial") {
-    Iniciales2.push(c.nombre);
-  }
-}
+cursos.forEach ((c,i) => {
+  console.log(`${i + 1}. ${c.nombres}`); //1. numerada con indice
+});
 
-console.log(`Inicial: ${Iniciales2.join(",")}`);
+const conMatricula2 = cursos.map((c) => c.precio + 10000); //2. +matricula a cd precio
+console.log(`Con matricula: ${conMatricula2.join(", ")}`);//se ve precio con matricula
+
+const iniciales2 = cursos
+  .filter((c) => c.nivel === "Inicial") //filtra nivel inicial
+  .map((c) => c.nombre); //solo nombre cd uno
+  console.log(`Inicial: ${iniciales2.join(", ")}`); //cursps nivel inicial
