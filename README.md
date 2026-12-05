@@ -73,14 +73,14 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
         <tr>
             <td align="center">S01</td>
             <td>Bienvenida, encuadre y diagnóstico</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí qué es JavaScript, cómo funciona en el navegador y para qué sirve en las páginas web.</td>
             <td align="center"><a href="UA1/S01/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S01/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S02</td>
             <td>Entorno de trabajo, MVC y JavaScript</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí a preparar mi entorno de trabajo, qué es MVC y cómo ver errores en la consola.</td>
             <td align="center"><a href="UA1/S02/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S02/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
@@ -94,42 +94,42 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
         <tr>
             <td align="center">S04</td>
             <td>Variables, constantes, tipos y operadores</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí a usar const, let y a convertir datos de prompt a número, aunque aún practico los operadores.</td>
             <td align="center"><a href="UA1/S04/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S04/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S05</td>
             <td>Números, textos, fechas y conversión de datos</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí a convertir datos y usar plantillas ${} para dar formato a precios y fechas, pero aún necesito seguir practicándolo</td>
             <td align="center"><a href="UA1/S05/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S05/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S06</td>
             <td>Decisiones y depuración en el navegador</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí a tomar decisiones con if, else y switch, a revisar errores paso a paso y usar try y catch.</td>
             <td align="center"><a href="UA1/S06/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S06/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S07</td>
             <td>Repeticiones, vectores y matrices</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí a usar ciclos (for, while, do while) y a guardar datos en vectores y matrices, pero aún me falta reforzar la lógica de los recorridos.</td>
             <td align="center"><a href="UA1/S07/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S07/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S08</td>
             <td>Funciones</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí a crear funciones normales y de flecha, validar datos y recorrer listas con forEach, map y filter. aunque me falta mejoras</td>
             <td align="center"><a href="UA1/S08/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S08/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S09</td>
             <td>Objetos y clases + integración MVC · Introducción al DOM</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí la base de los objetos, las clases y cómo separar modelo, vista y controlador, pero todavía me falta bastante refuerzo para conectar todo bien.</td>
             <td align="center"><a href="UA1/S09/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA1/S09/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
@@ -155,7 +155,7 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
         <tr>
             <td align="center">S10</td>
             <td>El DOM y sus selectores</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">Aprendí cómo está organizada la página por dentro (el DOM) y cómo seleccionar elementos del HTML desde JavaScript usando id, class y querySelector.aunque aun me falta enterderlo del todo.</td>
             <td align="center"><a href="UA2/S10/" target="_blank" rel="noopener">Ver</a></td>
             <td align="center"><a href="UA2/S10/capturas/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
