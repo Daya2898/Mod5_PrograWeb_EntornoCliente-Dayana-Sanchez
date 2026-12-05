@@ -703,6 +703,45 @@ CÓMO USAR ESTE BLOQUE (Clase 08)
 
 </details>
 
+<details>
+<summary>▼<b>Clase 09 · 25/11/2026 · Repaso guiado, objetos y clases</b></summary>
+
+**Problema → ventaja** (complete con sus palabras)
+
+| Herramienta | ¿Qué problema resuelve? | ¿Qué ventaja trae? |
+|---|---|---|
+| Vector | Tener muchos datos sueltos en un montón de variables. | Guarda todo en una sola lista y es más fácil recorrerla. |
+| Vector de objetos | Usar varias listas separadas que se pueden desordenar. | Junta los datos de cada elemento en un mismo lugar. |
+| Función | Copiar y pegar el mismo código varias veces. | Sirve para reutilizar el código y cambiarlo en un solo lugar. |
+| forEach | Escribir un ciclo largo solo para ver cada dato. | Recorre la lista más rápido y se entiende fácil. |
+| map | Hacer un arreglo vacío y usar `for` y `push` para cambiar datos. | Crea una lista nueva con los valores ya cambiados. |
+| filter | Hacer un ciclo con `if` y `push` para buscar algo. | Deja solo los elementos que cumplen la condición. |
+| Clase | Hacer muchos objetos iguales a mano y equivocarse. | Es como un molde para crear objetos parecidos con sus funciones. |
+
+**¿Qué muestra?** (prediga y luego compruebe en la consola)
+
+| # | Código | Mi predicción | Comprobado |
+|---|---|---|---|
+| 1 | `[3, 8, 1].map((n) => n * 2)` | `[6, 16, 2]` | `[6, 16, 2]` |
+| 2 | `[3, 8, 1].filter((n) => n > 2)` | `[3, 8]` | `[3, 8]` |
+| 3 | `const r = [3, 8, 1].forEach((n) => n * 2); r` | `undefined` | `undefined` |
+| 4 | `[3, 8, 1].filter((n) => n > 5).map((n) => n + 1)` | `[9]` | `[9]` |
+| 5 | `class A { constructor(n) { this.n = n; } doble() { return this.n * 2; } } new A(4).doble()` | `8` | `8` |
+| 6 | `const o = { n: 1 }; o.m` | `undefined` | `undefined` |
+
+**Autoevaluación**
+
+| Indicador | Sí | Aún no |
+|---|---|---|
+| Explico por qué usar un vector de objetos en lugar de vectores paralelos. |  | X|
+| Elijo entre for, for...of y forEach y explico por qué. |  |X|
+| Reescribo un for + push con map y un for + if + push con filter. | | X |
+| Creo un objeto con propiedades y un método. |  | X|
+| Declaro una clase con constructor y la uso con new. | X | |
+| Explico qué hace el modelo, la vista y el controlador. | X | |
+
+</details>
+
 > 📌 **AQUÍ SE PEGAN LOS BLOQUES NUEVOS.** Pegue el bloque de cada clase (desde `<details>` hasta `</details>`) justo **arriba** de este aviso. El aviso queda siempre al final de la sección.
 
 ---
