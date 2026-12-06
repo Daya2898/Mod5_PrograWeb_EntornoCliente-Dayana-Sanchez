@@ -280,6 +280,14 @@
           </figure>
         </div>
       </section>
+
+      <!-- S10 · aquí la vista de la miniaplicación muestra el grupo -->
+      <section id="grupo" class="seccion">
+        <h2 class="seccion-titulo">Grupo en formación</h2>
+        <p id="estado-grupo"></p>
+        <ul id="lista-grupo"></ul>
+        <p id="aviso-grupo"></p>
+      </section>
     </main>
 
     <footer id="pie" class="pie">
@@ -311,6 +319,12 @@
 
       <p class="pie-creditos"><small>&copy; 2026 · Casa Tomillo</small></p>
     </footer>
+
     <script src="js/pago.js"></script>
+    <script src="js/mvc/modelo.js"></script> <!-- datos del grupo -->
+    <script src="js/mvc/vista.js"></script> <!-- pinta el grupo en la página -->
+    <script src="js/mvc/controlador.js"></script> <!-- une modelo y vista -->
+    <script src="js/mvc/grupo.js"></script> <!-- inicia la miniaplicación -->
+    <script src="js/formulario.js"></script> <!-- inspecciona controles del formulario -->
   </body>
 </html>
