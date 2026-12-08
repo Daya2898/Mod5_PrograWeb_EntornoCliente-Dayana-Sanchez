@@ -1,4 +1,5 @@
-//principal.js - La página: el mismo cálculo con y sin Web Worker
+// principal.js - La página: el mismo cálculo con y sin Web Worker
+
 const limite = document.getElementById("limite");
 const resultado = document.getElementById("resultado");
 const contador = document.getElementById("contador");
@@ -31,11 +32,10 @@ document.getElementById("sin-worker").addEventListener("click", () => {
 });
 
 // ---------- PARTE B (la escribe usted): CON worker
-// Escriba aquí la PARTE B
 document.getElementById("con-worker").addEventListener("click", () => {
   const inicio = Date.now();
   resultado.textContent = "Calculando en el worker…";
-  const trabajador = new Worker("js/calculo.js");
+  const trabajador = new Worker("js/calculo.js"); // 1. crear
   trabajador.onmessage = (evento) => {
     // 3. recibir
     const ms = Date.now() - inicio;
