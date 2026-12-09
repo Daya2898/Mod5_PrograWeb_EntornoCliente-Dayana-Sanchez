@@ -30,6 +30,19 @@ const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 function nombreCategoria(categoria) {
   // Pista: switch (categoria) {
   //   case "lavado": return "Lavado"; … default: … }
+  switch(categoria) {
+    case "lavado" : 
+      return "Lavado";
+
+    case "encerado" : 
+      return "Encerado";
+
+    case "interior" : 
+      return "Interiores";
+
+      default:
+        return "Otra";
+  }
 }
 
 // ---------- 1. Catálogo
@@ -40,20 +53,64 @@ function mostrarCatalogo() {
   //    crear un <li> con: nombre · categoría · precio
   //    si NO está disponible: classList.add("agotado") y agregar " (agotado)"
   //    si es el destacado: classList.add("destacado") y prepend;
-//    si no, append
+  //    si no, append
   // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
   // e) resumen: "N disponibles · promedio ₡X"
+  const elegidos = catalogo.filter(
+    (c) => filtro.value === "todos" || x.categoria === filtro.value,
+  );
+  // recomendado
+  const destacado = catalogo.find((x) => x.destacado);
+  listaCatalogo.innerHTML = "";
+
+  for (const x of elegidos) {
+    const li = document.createElement("li");
+    li.textContent =
+      ${x.nombre} . ${nombreCategoria(x.categoria)} +
+      ` . ${colones(x.precio)}`;
+    if (!x.disponible) {
+      li.classList.add("Agotado");
+      location.textContent += " (agotado)";
+    }
+    if (x === "destacado") {
+      li.classList.add("destacado");
+      listaCatalogo.catalogo.prepend(li); //el destacado lo pone de primero
+    } else {
+      listaCatalogo.append(li);
+    }
+  }
 }
+//solo disponibles
+const disponibles = elegidos.filter((x)  => x.disponible);
+const suma = disponibles.reduce((s, x) => s+x.precio, 0);
+const promedio = 
+disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
+resumenCatalogo.textContent = `${disponibles.length} disponibles` + ` . promedio $ ${colones(promedio)}`;
 
 function llenarSelect() {
   // Por cada disponible: crear <option> con value = codigo
   // y texto = nombre (precio)
+   catalogo.filter((x) => x.disponible).forEach((x) => {
+    const op = document.createElement("option");
+    op.value = x.codigo;
+    op.textContent = `${x.nombre} (${colones(x.precio)})`;
+    selItem.append(op);
+  });
 }
 
 // ---------- 2. Formulario
 function registroDelFormulario() {
   // Buscar el item elegido con find (codigo === selItem.value)
   // return new Registro(nombre sin espacios, item, cantidad, extra.checked)
+  const nombreOk = cliente.value.trim().length >= 3;
+  const cantidadOk = Number(cantidad.value) >= 1;
+  cliente.classList.toggle("error", cliente.value.length > 0 && !nombreOk);
+  enviar.disabled = ! (nombreOk && cantidadOk && selItem !=="");
+  if(cantidadOk && selItem.value !=="") {
+    estimado.textContent = "Total estiamdo:" + colones(registroDelFormuilario(). total());
+  } else {
+    estimado.textContent = "Total estimado:  ₡0";
+  }
 }
 
 function revisarFormulario() {
@@ -61,6 +118,7 @@ function revisarFormulario() {
   // classList.toggle("error", …) en el nombre si escribió algo muy corto
   // enviar.disabled = … (apagado si algo no está bien)
   // estimado: "Total estimado: ₡…" con registroDelFormulario().total()
+ 
 }
 
 // Pista: addEventListener "input" en cliente y cantidad;
@@ -97,3 +155,4 @@ function mostrarUbicacion(u) {
 // c) fetch("data/servicios.json") → respuesta.json() →
 //    catalogo = datos.servicios;
 //    mostrarCatalogo(); llenarSelect(); revisarFormulario();
+
