@@ -1,21 +1,69 @@
 {
   "negocio": "Vivero Hoja Verde",
   "plantas": [
-    { "codigo": "HV-01", "nombre": "Helecho colgante", "categoria": "planta",
-      "precio": 6500, "disponible": true, "destacado": false },
-    { "codigo": "HV-02", "nombre": "Monstera", "categoria": "planta",
-      "precio": 14500, "disponible": true, "destacado": true },
-    { "codigo": "HV-03", "nombre": "Cactus pequeño", "categoria": "planta",
-      "precio": 3000, "disponible": true, "destacado": false },
-    { "codigo": "HV-04", "nombre": "Bonsái", "categoria": "planta",
-      "precio": 28000, "disponible": false, "destacado": false },
-    { "codigo": "HV-05", "nombre": "Maceta de barro", "categoria": "maceta",
-      "precio": 4500, "disponible": true, "destacado": false },
-    { "codigo": "HV-06", "nombre": "Maceta colgante", "categoria": "maceta",
-      "precio": 5500, "disponible": true, "destacado": false },
-    { "codigo": "HV-07", "nombre": "Abono orgánico 5 kg", "categoria": "abono",
-      "precio": 3800, "disponible": true, "destacado": false },
-    { "codigo": "HV-08", "nombre": "Tierra preparada", "categoria": "abono",
-      "precio": 2900, "disponible": false, "destacado": false }
+    {
+      "codigo": "HV-01",
+      "nombre": "Helecho colgante",
+      "categoria": "planta",
+      "precio": 6500,
+      "disponible": true,
+      "destacado": false
+    },
+    {
+      "codigo": "HV-02",
+      "nombre": "Monstera",
+      "categoria": "planta",
+      "precio": 14500,
+      "disponible": true,
+      "destacado": true
+    },
+    {
+      "codigo": "HV-03",
+      "nombre": "Cactus pequeño",
+      "categoria": "planta",
+      "precio": 3000,
+      "disponible": true,
+      "destacado": false
+    },
+    {
+      "codigo": "HV-04",
+      "nombre": "Bonsái",
+      "categoria": "planta",
+      "precio": 28000,
+      "disponible": false,
+      "destacado": false
+    },
+    {
+      "codigo": "HV-05",
+      "nombre": "Maceta de barro",
+      "categoria": "maceta",
+      "precio": 4500,
+      "disponible": true,
+      "destacado": false
+    },
+    {
+      "codigo": "HV-06",
+      "nombre": "Maceta colgante",
+      "categoria": "maceta",
+      "precio": 5500,
+      "disponible": true,
+      "destacado": false
+    },
+    {
+      "codigo": "HV-07",
+      "nombre": "Abono orgánico 5 kg",
+      "categoria": "abono",
+      "precio": 3800,
+      "disponible": true,
+      "destacado": false
+    },
+    {
+      "codigo": "HV-08",
+      "nombre": "Tierra preparada",
+      "categoria": "abono",
+      "precio": 2900,
+      "disponible": false,
+      "destacado": false
+    }
   ]
 }

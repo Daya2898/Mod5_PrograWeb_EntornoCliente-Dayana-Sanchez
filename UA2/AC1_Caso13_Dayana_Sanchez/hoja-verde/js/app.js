@@ -17,11 +17,12 @@ const enviar = document.getElementById("enviar");
 const listaRegistros = document.getElementById("lista-registros");
 const textoUbicacion = document.getElementById("texto-ubicacion");
 
+//R3 CATALOGO DESDE DATA
 // ---------- Datos
 const CLAVE_REGISTROS = "hoja-verde.registros";
 const CLAVE_UBICACION = "hoja-verde.ubicacion";
-let catalogo = [];      // se llena con el JSON
-let registros = [];     // objetos Registro
+let catalogo = []; // se llena con el JSON
+let registros = []; // objetos Registro
 
 // Formato de colones: 18500 → "₡18 500"
 const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
@@ -30,6 +31,8 @@ const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 function nombreCategoria(categoria) {
   // Pista: switch (categoria) {
   //   case "planta": return "Plantas"; … default: … }
+  switch (categoria) {
+  }
 }
 
 // ---------- 1. Catálogo
@@ -40,7 +43,7 @@ function mostrarCatalogo() {
   //    crear un <li> con: nombre · categoría · precio
   //    si NO está disponible: classList.add("agotado") y agregar " (agotado)"
   //    si es el destacado: classList.add("destacado") y prepend;
-//    si no, append
+  //    si no, append
   // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
   // e) resumen: "N disponibles · promedio ₡X"
 }
