@@ -20,8 +20,8 @@ const textoUbicacion = document.getElementById("texto-ubicacion");
 // ---------- Datos
 const CLAVE_REGISTROS = "espuma-tica.registros";
 const CLAVE_UBICACION = "espuma-tica.ubicacion";
-let catalogo = [];      // se llena con el JSON
-let registros = [];     // objetos Registro
+let catalogo = []; // se llena con el JSON
+let registros = []; // objetos Registro
 
 // Formato de colones: 18500 → "₡18 500"
 const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
@@ -30,18 +30,18 @@ const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 function nombreCategoria(categoria) {
   // Pista: switch (categoria) {
   //   case "lavado": return "Lavado"; … default: … }
-  switch(categoria) {
-    case "lavado" : 
+  switch (categoria) {
+    case "lavado":
       return "Lavado";
 
-    case "encerado" : 
+    case "encerado":
       return "Encerado";
 
-    case "interior" : 
+    case "interior":
       return "Interiores";
 
-      default:
-        return "Otra";
+    default:
+      return "Otra";
   }
 }
 
@@ -57,12 +57,12 @@ function mostrarCatalogo() {
   // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
   // e) resumen: "N disponibles · promedio ₡X"
   const elegidos = catalogo.filter(
-    (c) => filtro.value === "todos" || x.categoria === filtro.value,
+    (x) => filtro.value === "todos" || x.categoria === filtro.value,
   );
-  // recomendado
+  //recomendado de primero
   const destacado = catalogo.find((x) => x.destacado);
-  listaCatalogo.innerHTML = "";//vaciar lista
-//recorrido con for
+  listaCatalogo.innerHTML = ""; //vaciar la lista
+  //recorrido con for
   for (const x of elegidos) {
     const li = document.createElement("li");
     li.textContent =
@@ -70,41 +70,48 @@ function mostrarCatalogo() {
       ` . ${colones(x.precio)}`;
     if (!x.disponible) {
       li.classList.add("agotado");
-      location.textContent += " (agotado)";
+      li.textContent += " (agotado)";
     }
-    if (x === "destacado") {
+    if (x === destacado) {
       li.classList.add("destacado");
-      listaCatalogo.catalogo.prepend(li); //el destacado lo pone de primero
+      listaCatalogo.prepend(li); // el destacado va de primero
     } else {
-      listaCatalogo.append(li);
+      listaCatalogo.append(li); //los demás se ordenan
     }
   }
+  //solo disponibles
+  const disponibles = elegidos.filter((x) => x.disponible);
+  const suma = disponibles.reduce((s, x) => s + x.precio, 0);
+  const promedio =
+    disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
+  resumenCatalogo.textContent =
+    `${disponibles.length} disponibles` + ` . promedio  ${colones(promedio)}`;
 }
-//solo disponibles
-const disponibles = elegidos.filter((x)  => x.disponible);
-const suma = disponibles.reduce((s, x) => s+x.precio, 0);
-const promedio = 
-disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
-resumenCatalogo.textContent = `${disponibles.length} disponibles` + ` . promedio $ ${colones(promedio)}`;
 
 function llenarSelect() {
   // Por cada disponible: crear <option> con value = codigo
   // y texto = nombre (precio)
-   catalogo.filter((x) => x.disponible).forEach((x) => {
-    const op = document.createElement("option");
-    op.value = x.codigo;
-    op.textContent = `${x.nombre} (${colones(x.precio)})`;
-    selItem.append(op);
-  });
+  catalogo
+    .filter((x) => x.disponible)
+    .forEach((x) => {
+      const op = document.createElement("option");
+      op.value = x.codigo;
+      op.textContent = `${x.nombre} (${colones(x.precio)})`;
+      selItem.append(op);
+    });
 }
 
 // ---------- 2. Formulario
 function registroDelFormulario() {
   // Buscar el item elegido con find (codigo === selItem.value)
   // return new Registro(nombre sin espacios, item, cantidad, extra.checked)
-  const item = catalogo.find((x) => x.codigo ===selItem.value);
-  return new Registro(cliente.value.trim(), item, cantidad.value, extra.checked);
-  
+  const item = catalogo.find((x) => x.codigo === selItem.value);
+  return new Registro(
+    cliente.value.trim(),
+    item,
+    cantidad.value,
+    extra.checked,
+  );
 }
 
 function revisarFormulario() {
@@ -115,17 +122,19 @@ function revisarFormulario() {
   const nombreOk = cliente.value.trim().length >= 3;
   const cantidadOk = Number(cantidad.value) >= 1;
   cliente.classList.toggle("error", cliente.value.length > 0 && !nombreOk);
-  enviar.disabled = ! (nombreOk && cantidadOk && selItem !=="");
-  if(cantidadOk && selItem.value !=="") {
-    estimado.textContent = "Total estiamdo:" + colones(registroDelFormulario(). total());
+  enviar.disabled = !(nombreOk && cantidadOk && selItem.value !== "");
+  if (cantidadOk && selItem.value !== "") {
+    estimado.textContent =
+      "Total estimado: " + colones(registroDelFormulario().total());
   } else {
-    estimado.textContent = "Total estimado:  ₡0";
+    estimado.textContent = "Total estimado: ₡0";
   }
 }
-cliente.addEventListener("input", revisarFormulario); 
-cantidad.addEventListener("input", revisarFormulario); 
-selItem.addEventListener("change", revisarFormulario); 
-extra.addEventListener("change", revisarFormulario); 
+cliente.addEventListener("input", revisarFormulario);
+cantidad.addEventListener("input", revisarFormulario);
+selItem.addEventListener("change", revisarFormulario);
+extra.addEventListener("change", revisarFormulario);
+
 // Pista: addEventListener "input" en cliente y cantidad;
 // "change" en item, extra y filtro
 filtro.addEventListener("change", mostrarCatalogo);
@@ -143,17 +152,22 @@ function mostrarRegistros() {
 
 function guardarRegistros() {
   // localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros))
-localStorage.setItem(CLAVE_REGISTROS,  JSON.stringify(registros));
-
+  localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros));
 }
 
 function cargarRegistros() {
   // getItem → si es null, salir · JSON.parse → map(…) a new Registro(…)
-    const texto = localStorage.getItem(CLAVE_REGISTROS);
+  const texto = localStorage.getItem(CLAVE_REGISTROS);
   if (texto === null) return;
-  registros = JSON.parse(texto).map((r) =>
-    new Registro(r.cliente, r.item, r.cantidad, r.extra, r.fecha));
-  console.log(`Registros recuperados: ${registroDelFormulario.length}`);
+   const guardados = JSON.parse(texto);
+  registros = guardados
+  .filter((r) => r && r.item && r.item.nombre)
+  .map((r) => new Registro(r.cliente, r.item, r.cantidad, r.extra, r.fecha)
+  );
+  if(registros.length !== guardados.length) {
+    guardarRegistros();
+  }
+  console.log(`Registros recuperados: ${registros.length}`);
 }
 
 // Pista: evento "submit" del formulario: preventDefault, crear, push,
@@ -161,7 +175,8 @@ function cargarRegistros() {
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
   const nuevo = registroDelFormulario();
-  registro.push(nuevo);
+  registros.push(nuevo);
+  guardarRegistros();
   mostrarRegistros();
   console.log(`Registrado: ${nuevo.resumen()}`);
   formulario.reset();
@@ -171,10 +186,12 @@ formulario.addEventListener("submit", (evento) => {
 // ---------- 4. Geolocalización
 function mostrarUbicacion(u) {
   // "Ubicación guardada: lat, lng · fecha"
-  textoUbicacion.textContent = `Ubicación guardada: ${u.lat}, ${u.lng}` + ` . ${new Date(u.fecha).toLocaleString("es-CR")}`;
+  textoUbicacion.textContent =
+    `Ubicación guardada: ${u.lat}, ${u.lng}` +
+    ` . ${new Date(u.fecha).toLocaleString("es-CR")}`;
 }
 
-/// Pista: click en #ubicar: revisar "geolocation" in navigator,
+// Pista: click en #ubicar: revisar "geolocation" in navigator,
 // getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
 // setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
 document.getElementById("ubicar").addEventListener("click", () => {
@@ -215,6 +232,8 @@ fetch("data/servicios.json")
   .then((datos) => {
     catalogo = datos.servicios;
     console.log(`${datos.negocio}: ${catalogo.length} servicios`);
+
     mostrarCatalogo();
+    llenarSelect();
     revisarFormulario();
   });

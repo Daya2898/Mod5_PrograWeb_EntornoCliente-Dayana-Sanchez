@@ -15,8 +15,7 @@ class Registro {
     this.cantidad = Number(cantidad); //el input entrega texto
     this.extra = extra; //true o false (casilla)
     // fecha: si no viene, new Date().toISOString()
-  this.fecha = fecha || new Date ().toISOString(); //para recuperar fechas guardadas
-    
+    this.fecha = fecha || new Date().toISOString(); //para recuperar fechas guardadas
   }
 
   subtotal() {
@@ -28,8 +27,8 @@ class Registro {
     // if: cantidad >= CANTIDAD_DESCUENTO →
     //     subtotal × PORCENTAJE / 100 (redondeado)
     // si no, 0
-    if(thiss.cantidad >= CANTIDAD_DESCUENTO) {
-      return Math.round(this.subtotal() * PORCENTAJE_DESCUENTO / 100);
+    if (this.cantidad >= CANTIDAD_DESCUENTO) {
+      return Math.round((this.subtotal() * PORCENTAJE_DESCUENTO) / 100);
     }
     return 0;
   }
@@ -43,13 +42,12 @@ class Registro {
   resumen() {
     // "cliente · cantidad × nombre · ₡total · fecha"
     // Fecha: new Date(this.fecha).toLocaleDateString("es-CR")
-    const dia = new Date(this.fecha) .toLocaleDateString("es-CR");
+    const dia = new Date(this.fecha).toLocaleDateString("es-CR");
 
     //PLANTILLA PARA MOSTRAR LA LISTA
     return (
-      `${Tthis.cliente} . ${this.cantidad} X ${this.item.nombre}` + 
+      `${this.cliente} . ${this.cantidad} X ${this.item.nombre}` +
       ` . ₡${this.total().toLocaleString("es-CR")} . ${dia} `
-  );
+    );
   }
 }
-
